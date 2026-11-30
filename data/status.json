@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "ok": true,
-  "lastAttemptAt": "2026-12-01T06:50:19.042174+09:00",
-  "generatedAt": "2026-12-01T06:50:19.042174+09:00",
-  "rowCount": 96,
+  "lastAttemptAt": "2026-12-01T08:02:17.659304+09:00",
+  "generatedAt": "2026-12-01T08:02:17.659304+09:00",
+  "rowCount": 94,
   "message": "",
   "stations": [
     {
       "name": "의정부",
-      "observedAt": "2026-12-01T06:00:00+09:00"
+      "observedAt": "2026-12-01T07:00:00+09:00"
     },
     {
       "name": "신곡",
-      "observedAt": "2026-12-01T06:00:00+09:00"
+      "observedAt": "2026-12-01T07:00:00+09:00"
     }
   ]
 }
