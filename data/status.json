@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "ok": false,
-  "lastAttemptAt": "2026-12-25T03:00:37.475433+09:00",
-  "generatedAt": "2026-12-25T02:45:02.911454+09:00",
+  "ok": true,
+  "lastAttemptAt": "2026-12-25T03:18:10.751434+09:00",
+  "generatedAt": "2026-12-25T03:18:10.751434+09:00",
   "rowCount": 94,
-  "message": "경기데이터드림 API 접속 실패 또는 응답 해석 실패 (인증키·네트워크 확인) / 이번 수집 미수신: 의정부·신곡",
+  "message": "",
   "stations": [
     {
       "name": "의정부",
