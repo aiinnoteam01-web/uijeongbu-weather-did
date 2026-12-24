@@ -28,10 +28,14 @@ def observed_at(row):
         return None
 
 
+# 제공기관 접속이 일시적으로 끊기는 일이 잦아 간격을 늘려 가며 다시 시도합니다.
+RETRY_WAITS = (3, 10, 25)
+
+
 def query_day(key, date):
     params = dict(KEY=key, Type='json', pIndex=1, pSize=1000, SIGUN_NM='의정부시', MESURE_DE=date)
     url = 'https://openapi.gg.go.kr/AWS1hourObser?' + urllib.parse.urlencode(params)
-    for attempt in range(2):
+    for attempt in range(len(RETRY_WAITS) + 1):
         try:
             with urllib.request.urlopen(url, timeout=20) as response:
                 body = json.load(response)
@@ -55,12 +59,12 @@ def query_day(key, date):
             return [row for row in rows if re.sub(r'\D', '', str(row.get('MESURE_DE', '')))[:8] == date]
         except ValueError as exc:
             # Only locally authored/code-only messages; never expose a request URL or key.
-            if attempt:
+            if attempt == len(RETRY_WAITS):
                 raise RuntimeError(str(exc).replace(key, '[보호됨]')) from None
         except Exception:
-            if attempt:
+            if attempt == len(RETRY_WAITS):
                 raise RuntimeError('API 접속 실패 또는 응답 해석 실패 (인증키·네트워크 확인)') from None
-        time.sleep(2)
+        time.sleep(RETRY_WAITS[attempt])
 
 
 def latest_rows(rows):
@@ -82,7 +86,8 @@ def assemble(previous, results, failures, now):
     stale = [station(r) for r in current if now - observed_at(r) > dt.timedelta(hours=3)]
     missing = [name for name in TARGETS if name not in received]
     ok = not failures and not missing and not stale and len(current) == 2
-    messages = list(failures)
+    # 같은 오류가 날짜별로 반복되면 한 번만 표시합니다.
+    messages = list(dict.fromkeys(failures))
     if missing:
         messages.append('이번 수집 미수신: ' + '·'.join(missing))
     if stale:
@@ -118,7 +123,8 @@ def main():
                 try:
                     results.extend(future.result())
                 except Exception as exc:
-                    failures.append(futures[future] + ': ' + str(exc).replace(key, '[보호됨]'))
+                    print('::warning::' + futures[future] + ' 조회 실패')
+                    failures.append('경기데이터드림 ' + str(exc).replace(key, '[보호됨]'))
     snapshot, status = assemble(previous, results, failures, now)
     latest = latest_rows(snapshot['rows'])
     history = [r for r in snapshot['rows'] if observed_at(r) >= now - dt.timedelta(hours=24)]
