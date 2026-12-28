@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:19:15.815465+09:00",
+  "generatedAt": "2026-12-28T12:35:01.286889+09:00",
   "rows": [
     {
       "SIGUN_NM": "의정부시",
@@ -8,16 +8,16 @@
       "SPOT_NM": "의정부",
       "LEGALDONG_NM": "경기도 의정부시 용현동",
       "MESURE_DE": "20261228",
-      "MESURE_TM": "11",
+      "MESURE_TM": "12",
       "WGS84_LAT": 37.7348,
       "WGS84_LOGT": 127.0735,
       "HT_INFO": "89.49",
-      "WD_INFO": "304.4",
+      "WD_INFO": "302.5",
       "WS_INFO": "1.9",
-      "TP_INFO": "1.1",
+      "TP_INFO": "1.5",
       "HD_INFO": "36.9",
-      "LOCTN_ATM_INFO": "1012.9",
-      "WTRLVL_ATM_INFO": "1024.2",
+      "LOCTN_ATM_INFO": "1012.7",
+      "WTRLVL_ATM_INFO": "1024.0",
       "RAINF_YN_INFO": "0",
       "RAINF_1HR_INFO": "-999",
       "RAINF_DAY_INFO": "-992"
@@ -29,19 +29,19 @@
       "SPOT_NM": "신곡",
       "LEGALDONG_NM": "경기도 의정부시 신곡동",
       "MESURE_DE": "20261228",
-      "MESURE_TM": "11",
+      "MESURE_TM": "12",
       "WGS84_LAT": 37.7487,
       "WGS84_LOGT": 127.0718,
       "HT_INFO": "52.95",
-      "WD_INFO": "353.0",
-      "WS_INFO": "0.1",
-      "TP_INFO": "0.6",
-      "HD_INFO": "43.3",
+      "WD_INFO": "283.8",
+      "WS_INFO": "1.5",
+      "TP_INFO": "1.8",
+      "HD_INFO": "37.8",
       "LOCTN_ATM_INFO": "-997",
       "WTRLVL_ATM_INFO": "-999",
       "RAINF_YN_INFO": "-992",
-      "RAINF_1HR_INFO": "0.0",
-      "RAINF_DAY_INFO": "0.0"
+      "RAINF_1HR_INFO": "-999",
+      "RAINF_DAY_INFO": "-992"
     }
   ]
 }
